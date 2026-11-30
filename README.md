@@ -352,6 +352,15 @@ committed anywhere else or printed.
 - **Exceptions** are the owner's call and name-free:
   `.github/privacy-allow` (pathspec globs, files only) or `privacy:allow`
   on a line. Commit messages, PR text and comments have none.
+- **AI attribution** fails the check too, with or without a term: a
+  Claude or Anthropic `Co-Authored-By` trailer (also as GitHub's squash
+  merge writes it), a "Generated with Claude" line, the
+  `claude.com/claude-code` link or the `noreply@anthropic.com` address,
+  in a commit message (the hook and the PR's commits), the PR title or
+  body, or text you check with `--text` (comments, through
+  `privacy-text.yaml`). Files are not checked for it, so a file can name
+  a model vendor. A human co-author passes. The patterns are fixed in
+  the script, the same as tnwks-ops'.
 
 ## Merging without branch protection
 
