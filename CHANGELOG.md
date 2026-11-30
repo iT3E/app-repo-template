@@ -3,6 +3,12 @@
 Notable changes to this repository, newest first. Each PR adds a Changie
 fragment under `.changes/unreleased/`; merging to `main` releases them.
 
+## v0.11.3 - 2026-11-30
+
+### Security
+
+* template/bin/privacy-check fails on AI attribution in commit messages, a commit range, the PR title and body, and `--text` (so comments, through privacy-text): a Claude or Anthropic co-author trailer (also in the form a GitHub squash merge writes), a "generated with" line for the tool, its claude-code link, or the noreply address of the vendor. Files are not checked for it, and a human co-author passes. The check of tnwks-ops, ported; the same script as iT3E/github-workflows.
+
 ## v0.11.2 - 2026-11-24
 
 ### Fixed
