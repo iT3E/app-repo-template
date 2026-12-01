@@ -25,8 +25,12 @@ name: "Release"
 # Runs when a push to main touches .changes/unreleased/, and on demand to
 # override the bump.
 [% endif %]
-# GitHub Free has no rulesets on private repos, so GITHUB_TOKEN can push the
-# release commit.
+# A public repository's main has a ruleset that GITHUB_TOKEN can't bypass
+# (tnwks-ops, the GitHub Terraform root): there the release GitHub App, a
+# bypass actor of it, pushes the release commit and tag, from the variable
+# RELEASE_APP_CLIENT_ID and the secret RELEASE_APP_PRIVATE_KEY. With the
+# variable empty (a private repository: GitHub Free has no rulesets on
+# them), GITHUB_TOKEN pushes.
 on:
   push:
     branches: ["main"]
@@ -63,3 +67,6 @@ jobs:
 [% if has_image %]
       auto-fragment: "Dependency updates"
 [% endif %]
+      app-client-id: ${{ vars.RELEASE_APP_CLIENT_ID }}
+    secrets:
+      RELEASE_APP_PRIVATE_KEY: ${{ secrets.RELEASE_APP_PRIVATE_KEY }}
