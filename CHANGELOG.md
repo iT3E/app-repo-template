@@ -3,6 +3,12 @@
 Notable changes to this repository, newest first. Each PR adds a Changie
 fragment under `.changes/unreleased/`; merging to `main` releases them.
 
+## v0.13.0 - 2026-12-03
+
+### Changed
+
+* Rendered workflow callers and Renovate presets: iT3E/github-workflows v1.10.2 to v1.11.2 (https://github.com/iT3E/github-workflows/releases/tag/v1.11.2).
+
 ## v0.12.0 - 2026-12-01
 
 ### Changed
