@@ -1,0 +1,3 @@
+kind: Added
+body: 'The question privacy_environment (default false; public repositories only): privacy.yaml reads PRIVACY_TERMS from the environment privacy, which only main and v* tags deploy to, and checks a PR on pull_request_target with the checker of main and the head as data only, and a fork PR on pull_request with no secret; the image job takes the environment on runs of main and tags; privacy-text.yaml keeps issue_comment and issues only, so reviews are not checked. The template and its own callers move to github-workflows v1.12.0, which has the environment input'
+time: 2026-12-07T12:20:00.000000+00:00
