@@ -77,6 +77,7 @@ any extra workflow a repo adds for itself.
 | `has_image` | `true` | whether `build.yaml` has the `image` job (and release dispatches it). Not asked for `none` |
 | `image_name` | empty | the image; empty means `ghcr.io/<owner>/<repo>` from the repo CI runs in |
 | `image_push_main` | `true` | `true`: push `:main` and `:sha-<short>` from `main`. `false`: only `v*` tags push, and the push gate checks the whole history |
+| `privacy_environment` | `false` | public repos only: `PRIVACY_TERMS` from the environment `privacy` (deployable from `main` and `v*` tags) instead of the repository secret. `privacy.yaml` checks PRs on `pull_request_target` with main's checker and the head as data only, and fork PRs on `pull_request` with no secret; the image job takes the environment on `main` and tags; `privacy-text.yaml` drops the two review events, so reviews aren't checked |
 | `go_version` | `go.mod` | `go.mod` reads the go directive; anything else pins setup-go |
 | `python_version` | `3.12` | setup-python for the host-side Python checks |
 | `node_version` | `.nvmrc` | `.nvmrc` reads the version file; anything else pins setup-node |
