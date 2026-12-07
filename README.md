@@ -216,7 +216,11 @@ them, and Renovate's `ignoreTests: false` does the same for its own PRs.
   against it (with a throwaway Postgres if `image_test_postgres`), all
   without pushing. A long or changing test belongs in a script the repo
   owns (say `bin/image-test`), with `image_test_command` just calling it,
-  so editing a test doesn't mean re-answering Copier.
+  so editing a test doesn't mean re-answering Copier. Call it through the
+  interpreter of its shebang line (`bash bin/image-test "$IMAGE_REF"`), not
+  as `bin/image-test`: a file pushed through the GitHub API has no exec bit,
+  and the direct call fails with "Permission denied". The same goes for a
+  script in `extra_test_command`.
 - **All**: `actionlint` (workflow changes only), `betterleaks`, `privacy`,
   `changelog`, `labeler`.
 

@@ -137,14 +137,14 @@ node_format_check:
 
 extra_test_command:
   type: str
-  help: "Extra bash for CI after the language tests (empty: none)"
+  help: "Extra bash for CI after the language tests (empty: none). Run a repo script through its interpreter (bash bin/my-test): a file pushed through the GitHub API has no exec bit"
   default: ""
   multiline: true
   when: "[[ language != 'none' ]]"
 
 image_test_command:
   type: str
-  help: "Bash run against the built image before any push; $IMAGE_REF is its tag (empty: none)"
+  help: "Bash run against the built image before any push; $IMAGE_REF is its tag (empty: none). Run a repo script through its interpreter (bash bin/image-test \"$IMAGE_REF\"): a file pushed through the GitHub API has no exec bit"
   default: ""
   multiline: true
   when: "[[ has_image ]]"

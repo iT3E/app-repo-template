@@ -1,0 +1,3 @@
+kind: Fixed
+body: 'The template tells a repo to run its scripts through their interpreter: the help of the Copier questions image_test_command and extra_test_command, and the README, now show bash bin/image-test "$IMAGE_REF" instead of bin/image-test "$IMAGE_REF". A file pushed through the GitHub API has mode 100644, so a repo scaffolded that way failed its image test with Permission denied. The workflows of the template run no bin/ script directly'
+time: 2026-12-07T05:30:00.000000+00:00
