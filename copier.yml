@@ -51,7 +51,7 @@ _message_after_copy: |
 github_workflows:
   type: str
   # renovate: datasource=github-tags depName=iT3E/github-workflows
-  default: "v1.12.0@ad7425902d2b2923d1f5addc61a1ad5fd7933713"
+  default: "v1.13.0@08936ffb4e988939f9a7e60bad39c69388fc6b27"
   when: false
 
 github_workflows_ref:
@@ -112,8 +112,8 @@ privacy_environment:
   type: bool
   help: >-
     Read PRIVACY_TERMS from the environment privacy (main and v* tags only;
-    public repos)? PRs are then checked on pull_request_target with main's
-    checker, forks on pull_request, and reviews are no longer checked.
+    public repos)? A PR is then checked on workflow_run with main's checker
+    (privacy-pr.yaml, status privacy / pr), and reviews are no longer checked.
   default: false
 
 go_version:
