@@ -96,6 +96,12 @@ jobs:
 [% endif %]
       push-main: [[ image_push_main | lower ]]
       privacy-gate: [[ 'tree' if image_push_main else 'history' ]]
+[% if privacy_environment %]
+      # PRIVACY_TERMS from the environment privacy on runs of main and v*
+      # tags (image.yaml passes no environment to a PR run, which pushes
+      # nothing).
+      environment: privacy
+[% endif %]
 [% if image_test_command %]
       test-command: |
         [[ image_test_command | trim | indent(8) ]]

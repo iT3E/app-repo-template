@@ -179,8 +179,9 @@ jobs:
             echo "::error::a rendered file still calls the template repo"; exit 1
           fi
           # Every caller pins copier.yml's github_workflows, and the
-          # Renovate presets are that release too.
-          bad="$(grep -rhoE 'uses: [^ ]+' .github/workflows | grep -vxE "uses: iT3E/github-workflows/\.github/workflows/[a-z-]+\.yaml@${sha}" || true)"
+          # Renovate presets are that release too. A uses: key only (after
+          # the indent or "- "), not the end of a key like statuses: write.
+          bad="$(grep -rhoE '(^|[[:space:]])uses: [^ ]+' .github/workflows | sed -E 's/^[[:space:]]+//' | grep -vxE "uses: iT3E/github-workflows/\.github/workflows/[a-z-]+\.yaml@${sha}" || true)"
           if [ -n "$bad" ]; then
             echo "::error::callers that don't pin github-workflows ${ref} (${sha}):"; echo "$bad"; exit 1
           fi
