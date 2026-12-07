@@ -11,7 +11,19 @@ name: "Privacy"
 # adds (messages and identities) and the PR title and body, against the
 # PRIVACY_TERMS secret (task privacy:sync). A missing secret fails: a
 # private repo has no fork PRs. Exceptions: .github/privacy-allow.
+[% if privacy_environment %]
+#
+# PRIVACY_TERMS is in the environment privacy, which only main and v* tags
+# deploy to. A PR from this repo is checked on pull_request_target: the
+# workflow and the checker come from main, and the head is data only
+# (github-workflows' privacy.yaml). A fork's PR is checked on pull_request,
+# where it gets no secret (allow-missing-terms).
+[% endif %]
 on:
+[% if privacy_environment %]
+  pull_request_target: # zizmor: ignore[dangerous-triggers] the head is checked out as data only, by its SHA without credentials; the checker and allow file of main run (privacy.yaml), forks are skipped
+    types: [opened, synchronize, reopened, edited]
+[% endif %]
   pull_request:
     # edited: a changed title or body is checked again.
     types: [opened, synchronize, reopened, edited]
@@ -27,8 +39,26 @@ permissions: {}
 jobs:
   privacy:
     name: privacy
+[% if privacy_environment %]
+    if: github.event_name != 'pull_request'
+[% endif %]
     permissions:
       contents: read
     uses: iT3E/github-workflows/.github/workflows/privacy.yaml@[[ github_workflows_sha ]] # [[ github_workflows_ref ]]
+[% if privacy_environment %]
+    with:
+      environment: privacy
+[% endif %]
     secrets:
       PRIVACY_TERMS: ${{ secrets.PRIVACY_TERMS }}
+[% if privacy_environment %]
+
+  privacy-fork:
+    name: privacy-fork
+    if: github.event_name == 'pull_request' && github.event.pull_request.head.repo.fork
+    permissions:
+      contents: read
+    uses: iT3E/github-workflows/.github/workflows/privacy.yaml@[[ github_workflows_sha ]] # [[ github_workflows_ref ]]
+    with:
+      allow-missing-terms: true
+[% endif %]
