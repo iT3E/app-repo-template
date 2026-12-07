@@ -4,6 +4,7 @@ language: python
 has_image: true
 image_name: ""
 image_push_main: false
+privacy_environment: true
 python_version: "3.12"
 extra_test_command: ""
 image_test_postgres: true
