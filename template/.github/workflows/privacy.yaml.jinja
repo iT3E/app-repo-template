@@ -14,16 +14,13 @@ name: "Privacy"
 [% if privacy_environment %]
 #
 # PRIVACY_TERMS is in the environment privacy, which only main and v* tags
-# deploy to. A PR from this repo is checked on pull_request_target: the
-# workflow and the checker come from main, and the head is data only
-# (github-workflows' privacy.yaml). A fork's PR is checked on pull_request,
-# where it gets no secret (allow-missing-terms).
+# deploy to, and a push checks with it. A pull request gets no secret and
+# no environment: its run warns (allow-missing-terms) and starts
+# privacy-pr.yaml, which checks the head with the list from main, on
+# workflow_run, and posts the status "privacy / pr". A fork's PR stays on
+# this run only (privacy-text and the push to main still check).
 [% endif %]
 on:
-[% if privacy_environment %]
-  pull_request_target: # zizmor: ignore[dangerous-triggers] the head is checked out as data only, by its SHA without credentials; the checker and allow file of main run (privacy.yaml), forks are skipped
-    types: [opened, synchronize, reopened, edited]
-[% endif %]
   pull_request:
     # edited: a changed title or body is checked again.
     types: [opened, synchronize, reopened, edited]
@@ -39,26 +36,16 @@ permissions: {}
 jobs:
   privacy:
     name: privacy
-[% if privacy_environment %]
-    if: github.event_name != 'pull_request'
-[% endif %]
     permissions:
       contents: read
     uses: iT3E/github-workflows/.github/workflows/privacy.yaml@[[ github_workflows_sha ]] # [[ github_workflows_ref ]]
 [% if privacy_environment %]
     with:
-      environment: privacy
-[% endif %]
+      allow-missing-terms: ${{ github.event_name == 'pull_request' }}
+      environment: ${{ github.event_name == 'push' && 'privacy' || '' }}
+    secrets:
+      PRIVACY_TERMS: ${{ github.event_name == 'push' && secrets.PRIVACY_TERMS || '' }}
+[% else %]
     secrets:
       PRIVACY_TERMS: ${{ secrets.PRIVACY_TERMS }}
-[% if privacy_environment %]
-
-  privacy-fork:
-    name: privacy-fork
-    if: github.event_name == 'pull_request' && github.event.pull_request.head.repo.fork
-    permissions:
-      contents: read
-    uses: iT3E/github-workflows/.github/workflows/privacy.yaml@[[ github_workflows_sha ]] # [[ github_workflows_ref ]]
-    with:
-      allow-missing-terms: true
 [% endif %]
