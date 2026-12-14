@@ -3,6 +3,12 @@
 Notable changes to this repository, newest first. Each PR adds a Changie
 fragment under `.changes/unreleased/`; merging to `main` releases them.
 
+## v0.16.4 - 2026-12-14
+
+### Fixed
+
+* Dependency updates: fix(github-release): update astral-sh/ruff-pre-commit to v0.17.7 (#50); feat(github-release): update golangci/golangci-lint to v2.16.0 (#51)
+
 ## v0.16.3 - 2026-12-11
 
 ### Fixed
