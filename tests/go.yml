@@ -1,5 +1,5 @@
 # Answers for template-ci.yaml's Go render (a service with an image pushed
-# from main).
+# from main, and the default privacy environment).
 language: go
 has_image: true
 image_name: ""

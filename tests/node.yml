@@ -1,10 +1,12 @@
 # Answers for template-ci.yaml's Node render (an Angular-style frontend: the
 # Node version from .nvmrc, lint and prettier on, an image pushed only from
-# v* tags and tested before any push).
+# v* tags and tested before any push), in a private repo: no privacy
+# environment.
 language: node
 has_image: true
 image_name: ""
 image_push_main: false
+privacy_environment: false
 node_version: .nvmrc
 node_lint: true
 node_format_check: true
