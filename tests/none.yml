@@ -1,3 +1,5 @@
 ---
-# Answers for template-ci.yaml's docs-only render (no build job, no image).
+# Answers for template-ci.yaml's docs-only render (no build job, no image,
+# a public repo: the privacy environment).
 language: none
+privacy_environment: true

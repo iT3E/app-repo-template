@@ -105,16 +105,20 @@ image_push_main:
   default: true
   when: "[[ has_image ]]"
 
-# A public repository only: GitHub Free has no environments on private ones.
+# Yes by default, for a public repository. GitHub Free has no environments
+# on private ones, so a private repo answers no and keeps the repository
+# secret; copier can't see the visibility, so the answer is the user's.
 # The environment and its secret come from tnwks-ops (Terraform and task
 # privacy:sync); the repository secret goes once every caller names it.
 privacy_environment:
   type: bool
   help: >-
-    Read PRIVACY_TERMS from the environment privacy (main and v* tags only;
-    public repos)? A PR is then checked on workflow_run with main's checker
-    (privacy-pr.yaml, status privacy / pr), and reviews are no longer checked.
-  default: false
+    Read PRIVACY_TERMS from the environment privacy (main and v* tags only)?
+    Yes for a public repo; answer no for a private one (GitHub Free has no
+    environments there). A PR is then checked on workflow_run with main's
+    checker (privacy-pr.yaml, status privacy / pr), and reviews are no
+    longer checked.
+  default: true
 
 go_version:
   type: str
