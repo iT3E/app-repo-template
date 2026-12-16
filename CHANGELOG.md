@@ -3,6 +3,12 @@
 Notable changes to this repository, newest first. Each PR adds a Changie
 fragment under `.changes/unreleased/`; merging to `main` releases them.
 
+## v0.17.1 - 2026-12-16
+
+### Fixed
+
+* The header comment of bin/privacy-check gives its whole-word example with synthetic words (the term foo does not match foobar), so the comment itself holds no real term.
+
 ## v0.17.0 - 2026-12-16
 
 ### Changed
