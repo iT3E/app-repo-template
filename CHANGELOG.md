@@ -3,6 +3,12 @@
 Notable changes to this repository, newest first. Each PR adds a Changie
 fragment under `.changes/unreleased/`; merging to `main` releases them.
 
+## v0.18.0 - 2026-12-16
+
+### Changed
+
+* The copier question privacy_environment defaults to true, so a new public repo reads PRIVACY_TERMS from the environment privacy; a private repo answers false and keeps the repository secret. The render cases pin the answer, go and none true and go-lib and node false, so CI renders both paths.
+
 ## v0.17.1 - 2026-12-16
 
 ### Fixed
