@@ -1,3 +1,3 @@
 kind: Changed
-body: The copier question privacy_environment defaults to true, so a new public repo reads PRIVACY_TERMS from the environment privacy; a private repo answers false and keeps the repository secret. The go-lib and node render cases pin false, so CI still renders that path.
+body: The copier question privacy_environment defaults to true, so a new public repo reads PRIVACY_TERMS from the environment privacy; a private repo answers false and keeps the repository secret. The render cases pin the answer, go and none true and go-lib and node false, so CI renders both paths.
 time: 2026-12-16T05:30:00.000000000+00:00

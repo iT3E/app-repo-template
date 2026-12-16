@@ -1,9 +1,12 @@
 # Answers for template-ci.yaml's Go render (a service with an image pushed
-# from main, and the default privacy environment).
+# from main, in a public repo: the privacy environment). The answer is
+# pinned, not left to the default: copier update keeps the answer a repo
+# recorded, so a default change shows only in a fresh render.
 language: go
 has_image: true
 image_name: ""
 image_push_main: true
+privacy_environment: true
 go_version: go.mod
 extra_test_command: ""
 image_test_command: ""
