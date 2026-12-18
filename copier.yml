@@ -51,7 +51,7 @@ _message_after_copy: |
 github_workflows:
   type: str
   # renovate: datasource=github-tags depName=iT3E/github-workflows
-  default: "v1.16.0@678631f376370830c13b3c3dd28ab4e43f5c9b48"
+  default: "v1.16.1@edf53719afce427ef6b6d8793d728ac725856d68"
   when: false
 
 github_workflows_ref:
