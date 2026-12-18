@@ -68,5 +68,8 @@ jobs:
       auto-fragment: "Dependency updates"
 [% endif %]
       app-client-id: ${{ vars.RELEASE_APP_CLIENT_ID }}
-    secrets:
-      RELEASE_APP_PRIVATE_KEY: ${{ secrets.RELEASE_APP_PRIVATE_KEY }}
+      # The release job takes RELEASE_APP_PRIVATE_KEY from the environment
+      # release, which deploys from main only (the GitHub Terraform root of
+      # tnwks-ops), never from a repository secret that a workflow of any
+      # branch could read. No app-client-id: no key, no environment.
+      environment: ${{ vars.RELEASE_APP_CLIENT_ID && 'release' || '' }}
