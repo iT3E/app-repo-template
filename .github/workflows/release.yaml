@@ -78,7 +78,7 @@ jobs:
     permissions:
       contents: write
       actions: write
-    uses: iT3E/github-workflows/.github/workflows/release.yaml@ba4a712f8ff404d6d09838d7084b58516ddb47af # v1.17.0
+    uses: iT3E/github-workflows/.github/workflows/release.yaml@edf53719afce427ef6b6d8793d728ac725856d68 # v1.16.1
     with:
       bump: ${{ inputs.bump || 'auto' }}
       build-workflow: ""
