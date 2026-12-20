@@ -19,7 +19,7 @@ jobs:
     name: privacy
     permissions:
       contents: read
-    uses: iT3E/github-workflows/.github/workflows/privacy.yaml@28531c83667d6844384a9f50b4d75d948e7c0b67 # v1.17.4
+    uses: iT3E/github-workflows/.github/workflows/privacy.yaml@b60f039d5a9892858b760cf3a1603526ed918155 # v1.18.3
     with:
       allow-missing-terms: ${{ github.event_name == 'pull_request' && github.event.pull_request.head.repo.fork }}
     secrets:
