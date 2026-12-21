@@ -3,6 +3,12 @@
 Notable changes to this repository, newest first. Each PR adds a Changie
 fragment under `.changes/unreleased/`; merging to `main` releases them.
 
+## v0.23.0 - 2026-12-21
+
+### Added
+
+* A new repository starts with a tier file for the merge check and a CODEOWNERS file for the same owner-only paths (design 0011 of tnwks-coe). Both are created once and then owned by the repository, so copier update never overwrites the paths a repository adds.
+
 ## v0.22.0 - 2026-12-21
 
 ### Added
