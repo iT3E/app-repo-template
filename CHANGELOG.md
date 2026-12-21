@@ -3,6 +3,12 @@
 Notable changes to this repository, newest first. Each PR adds a Changie
 fragment under `.changes/unreleased/`; merging to `main` releases them.
 
+## v0.23.2 - 2026-12-21
+
+### Fixed
+
+* Dependency updates: feat(github-release): update it3e/github-workflows to v1.19.0 (#64)
+
 ## v0.23.1 - 2026-12-21
 
 ### Fixed
