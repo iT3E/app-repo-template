@@ -3,6 +3,12 @@
 Notable changes to this repository, newest first. Each PR adds a Changie
 fragment under `.changes/unreleased/`; merging to `main` releases them.
 
+## v0.23.1 - 2026-12-21
+
+### Fixed
+
+* Dependency updates: fix(github-release): update astral-sh/ruff-pre-commit to v0.17.8 (#63)
+
 ## v0.23.0 - 2026-12-21
 
 ### Added
