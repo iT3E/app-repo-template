@@ -33,6 +33,8 @@ _skip_if_exists:
   - .gitignore
   - .golangci.yml
   - .github/privacy-allow
+  - .github/merge-tiers.toml
+  - .github/CODEOWNERS
 
 _message_after_copy: |
   Next, in [[ _copier_conf.dst_path ]]:
