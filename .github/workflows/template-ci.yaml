@@ -126,7 +126,7 @@ jobs:
     name: actionlint
     permissions:
       contents: read
-    uses: iT3E/github-workflows/.github/workflows/actionlint.yaml@b60f039d5a9892858b760cf3a1603526ed918155 # v1.18.3
+    uses: iT3E/github-workflows/.github/workflows/actionlint.yaml@85b9e7d6ad87a74601cd6876fb0893cf4ab0f614 # v1.19.0
 
   render:
     name: render (${{ matrix.answers }})
