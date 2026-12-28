@@ -34,7 +34,7 @@ concurrency:
 
 env:
   # renovate: datasource=pypi depName=copier
-  COPIER_VERSION: "9.19.1"
+  COPIER_VERSION: "9.19.3"
   # renovate: datasource=pypi depName=pre-commit
   PRE_COMMIT_VERSION: "4.7.0"
   # renovate: datasource=pypi depName=yamllint
